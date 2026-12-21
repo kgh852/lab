@@ -42,6 +42,12 @@ spec:
             grafana.ini:
               server:
                 root_url: https://grafana.rlarngus.club
+              auth.anonymous:
+                enabled: true
+                org_name: Main Org.
+                org_role: Viewer
+              dashboards:
+                default_home_dashboard_path: /tmp/dashboards/lab1-monitoring.json
             persistence:
               enabled: true
               size: 2Gi
