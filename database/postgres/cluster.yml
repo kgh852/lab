@@ -17,6 +17,13 @@ spec:
     parameters:
       shared_buffers: 128MB
       max_connections: "100"
+  managed:
+    roles:
+      - name: authentik
+        ensure: present
+        login: true
+        passwordSecret:
+          name: authentik-db
   resources:
     requests: { cpu: 100m, memory: 256Mi }
     limits: { memory: 1Gi }

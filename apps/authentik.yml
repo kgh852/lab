@@ -1,0 +1,59 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: authentik
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://charts.goauthentik.io
+      chart: authentik
+      targetRevision: 2026.11.1
+      helm:
+        releaseName: authentik
+        valuesObject:
+          authentik:
+            error_reporting:
+              enabled: false
+            postgresql:
+              host: postgres-rw.database.svc
+              name: authentik
+              user: authentik
+          global:
+            envFrom:
+              - secretRef:
+                  name: authentik-env
+            env:
+              - name: AUTHENTIK_POSTGRESQL__PASSWORD
+                valueFrom:
+                  secretKeyRef:
+                    name: authentik-db
+                    key: password
+          server:
+            resources:
+              requests: { cpu: 100m, memory: 384Mi }
+              limits: { memory: 1Gi }
+            metrics:
+              enabled: true
+              serviceMonitor:
+                enabled: true
+          worker:
+            resources:
+              requests: { cpu: 50m, memory: 384Mi }
+              limits: { memory: 1Gi }
+    - repoURL: https://github.com/kgh852/lab.git
+      targetRevision: HEAD
+      path: authentik
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: authentik
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    managedNamespaceMetadata:
+      labels:
+        db-access: "true"
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

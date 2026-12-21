@@ -5,3 +5,4 @@ resources:
   - ./cluster.yml
   - ./podmonitor.yml
   - ./networkpolicy.yml
+  - ./authentik.yml
