@@ -63,7 +63,6 @@
       "type": "stat",
       "title": "CPU Usage",
       "id": 3,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -127,7 +126,6 @@
       "type": "stat",
       "title": "Memory Usage",
       "id": 4,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -191,7 +189,6 @@
       "type": "stat",
       "title": "Root Disk Usage",
       "id": 5,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -255,7 +252,6 @@
       "type": "stat",
       "title": "Load (1m) / Cores",
       "id": 6,
-      "description": "1.0 = 모든 코어가 꽉 찬 상태",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -319,7 +315,6 @@
       "type": "stat",
       "title": "Uptime",
       "id": 7,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -375,7 +370,6 @@
       "type": "stat",
       "title": "Running Pods",
       "id": 8,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -444,7 +438,6 @@
       "type": "timeseries",
       "title": "Node CPU Usage",
       "id": 10,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -505,7 +498,6 @@
       "type": "timeseries",
       "title": "Node Memory Usage",
       "id": 11,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -615,7 +607,6 @@
       "type": "timeseries",
       "title": "CPU Breakdown by Mode",
       "id": 12,
-      "description": "user/system/iowait/steal/softirq 비율",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -675,7 +666,6 @@
       "type": "timeseries",
       "title": "CPU Steal & IO Wait",
       "id": 13,
-      "description": "steal: 하이퍼바이저가 CPU를 다른 VM에 뺏어간 시간 (OCI 공유 호스트). iowait: 디스크 대기",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -744,7 +734,6 @@
       "type": "timeseries",
       "title": "Load Average",
       "id": 14,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -831,7 +820,6 @@
       "type": "timeseries",
       "title": "Memory Detail",
       "id": 15,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -931,7 +919,6 @@
       "type": "timeseries",
       "title": "Disk Space Usage",
       "id": 17,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -992,7 +979,6 @@
       "type": "timeseries",
       "title": "Disk Throughput",
       "id": 18,
-      "description": "위: 읽기, 아래(음수): 쓰기",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1060,7 +1046,6 @@
       "type": "timeseries",
       "title": "Disk IOPS",
       "id": 19,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1128,7 +1113,6 @@
       "type": "timeseries",
       "title": "Disk Utilization (busy time)",
       "id": 20,
-      "description": "100%에 가까우면 디스크가 병목. OCI 블록볼륨은 VPU에 따라 IOPS 한도가 있음",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1189,7 +1173,6 @@
       "type": "timeseries",
       "title": "Inode Usage",
       "id": 21,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1263,7 +1246,6 @@
       "type": "timeseries",
       "title": "Network Traffic",
       "id": 23,
-      "description": "위: 수신, 아래(음수): 송신",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1331,7 +1313,6 @@
       "type": "timeseries",
       "title": "Network Errors & Drops",
       "id": 24,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1418,7 +1399,6 @@
       "type": "timeseries",
       "title": "TCP Connections & Conntrack",
       "id": 25,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1509,7 +1489,6 @@
       "type": "timeseries",
       "title": "OOM Kills",
       "id": 27,
-      "description": "메모리 부족으로 커널이 프로세스를 죽인 횟수. 0이 아니면 limit/메모리 점검",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1569,7 +1548,6 @@
       "type": "timeseries",
       "title": "Processes",
       "id": 28,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1596,7 +1574,7 @@
             "uid": "${datasource}"
           },
           "expr": "node_procs_blocked{instance=\"$instance\"}",
-          "legendFormat": "blocked (IO 대기)",
+          "legendFormat": "blocked",
           "refId": "B"
         }
       ],
@@ -1638,7 +1616,6 @@
       "type": "timeseries",
       "title": "File Descriptors",
       "id": 29,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1711,7 +1688,6 @@
       "type": "timeseries",
       "title": "Memory by Namespace",
       "id": 31,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1771,7 +1747,6 @@
       "type": "timeseries",
       "title": "CPU by Namespace",
       "id": 32,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1831,7 +1806,6 @@
       "type": "timeseries",
       "title": "Top 10 Pods by Memory",
       "id": 33,
-      "description": "",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1891,7 +1865,6 @@
       "type": "table",
       "title": "Container Restarts (last 1h)",
       "id": 34,
-      "description": "비어 있으면 정상. 반복 재시작(CrashLoop/OOM) 감지",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
