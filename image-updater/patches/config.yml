@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-image-updater-config
+data:
+  argocd.namespace: argocd
+  watch.namespaces: argocd
+  interval: 2m
+  max_concurrent_apps: "1"
+  git.user: kgh852
+  git.email: 162582453+kgh852@users.noreply.github.com
+  git.commit-message-template: |
+    chore(images): update {{ .AppName }}
+
+    {{ range .AppChanges -}}
+    updates image {{ .Image }} from '{{ .OldTag }}' to '{{ .NewTag }}'
+    {{ end -}}
