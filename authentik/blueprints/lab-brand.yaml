@@ -78,7 +78,7 @@ entries:
         .pf-c-button.pf-m-primary { background-color: transparent !important; color: #f3f5f6 !important; border-radius: 6px !important; }
         .pf-c-button.pf-m-primary:hover, .pf-c-button.pf-m-primary:focus { background-color: #14181a !important; color: #ffffff !important; }
         .pf-c-form-control, input { background-color: #000 !important; color: #f3f5f6 !important; border-radius: 6px !important; }
-        *, *::before, *::after { font-family: var(--lab-font) !important; }
+        :where(body, h1, h2, h3, h4, p, a, label, input, textarea, select, button, span, div, li, td, th):not(i, .fa, .fas, .far, .fab, [class*="fa-"], [class*="pf-icon"], [class*="icon"]) { font-family: var(--lab-font) !important; }
         .pf-c-title, h1, .pf-c-login__main-header h1 { font-weight: 750 !important; font-stretch: 118% !important; letter-spacing: -0.03em !important; }
         ak-brand-links, .pf-c-login__footer ul { display: none !important; }
         ak-locale-select, .ak-c-locale-select, [part~="locale-select"] { display: none !important; }
