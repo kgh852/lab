@@ -16,5 +16,6 @@ configMapGenerator:
     files:
       - branding/logo.svg
       - branding/background.svg
+      - branding/archivo.woff2
     options:
       disableNameSuffixHash: true

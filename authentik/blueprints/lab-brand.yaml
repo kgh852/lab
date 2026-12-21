@@ -15,18 +15,20 @@ entries:
           theme:
             base: dark
       branding_custom_css: |
-        @import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap");
-        :root:root, html[data-theme]:root, :host {
+        @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 800; font-stretch: 100% 125%; font-display: swap; src: url(/static/dist/assets/lab/archivo.woff2) format('woff2'); }
+        :root:root, html[data-theme]:root, :host, :root:lang(ko), :root:lang(en), :lang(ko), :lang(en) {
           --lab-font: Archivo, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
           --ak-global--background-image: none;
           --ak-global--font-family--sans-serif: var(--lab-font);
           --ak-global--font-family--display: var(--lab-font);
           --ak-font-family-sans-serif: var(--lab-font);
           --ak-font-family-heading: var(--lab-font);
+          --ak-generic-display: var(--lab-font);
+          --ak-generic-sans-serif: var(--lab-font);
           --pf-global--FontFamily--sans-serif: var(--lab-font);
           --pf-global--FontFamily--heading--sans-serif: var(--lab-font);
-          --pf-global--FontFamily--redhatfont--sans-serif: var(--lab-font);
-          --pf-global--FontFamily--redhatfont--heading--sans-serif: var(--lab-font);
+          --pf-global--FontFamily--redhat-updated--sans-serif: var(--lab-font);
+          --pf-global--FontFamily--redhat-updated--heading--sans-serif: var(--lab-font);
           --ak-global--color--surface: #000;
           --ak-global--color--surface--raised: #000;
           --ak-global--color--surface--above: #0b0d0e;
@@ -44,5 +46,43 @@ entries:
           --ak-global--color--link: #f3f5f6;
           --ak-global--color--link--hover: #ffffff;
           --ak-global--color--active: #f3f5f6;
+          --ak-c-login__main--BackgroundColor: #000;
+          --pf-c-login__main--BackgroundColor: #000;
+          --pf-global--BackgroundColor--100: #000;
+          --pf-global--BackgroundColor--dark-100: #000;
+          --pf-global--BackgroundColor--dark-300: #000;
+          --pf-global--primary-color--100: #f3f5f6;
+          --pf-global--primary-color--200: #ffffff;
+          --pf-global--primary-color--300: #f3f5f6;
+          --pf-global--primary-color--dark-100: #f3f5f6;
+          --pf-global--link--Color: #f3f5f6;
+          --pf-global--link--Color--hover: #ffffff;
+          --pf-global--link--Color--dark: #f3f5f6;
+          --pf-global--link--Color--dark--hover: #ffffff;
+          --pf-c-button--m-primary--BackgroundColor: transparent;
+          --pf-c-button--m-primary--hover--BackgroundColor: #14181a;
+          --pf-c-button--m-primary--focus--BackgroundColor: #14181a;
+          --pf-c-button--m-primary--active--BackgroundColor: #14181a;
+          --pf-c-button--m-primary--Color: #f3f5f6;
+          --pf-c-button--m-primary--hover--Color: #ffffff;
+          --pf-c-button--BorderRadius: 6px;
+          --pf-c-form-control--BackgroundColor: #000;
+          --pf-c-form-control--BorderRadius: 6px;
         }
         html, body { background: #000 !important; }
+        .pf-c-login__main { border: 1px solid #1f2326; border-radius: 8px; box-shadow: none; }
+        .pf-c-button.pf-m-primary { border: 1px solid #454d52 !important; font-weight: 600; }
+        .pf-c-button.pf-m-primary:hover { border-color: #f3f5f6 !important; }
+        .pf-c-title, h1 { font-weight: 750; letter-spacing: -0.02em; }
+        .pf-c-login__main, .pf-c-login__main-body, .pf-c-login__main-header, .pf-c-login__main-footer { background-color: #000 !important; }
+        .pf-c-button.pf-m-primary { background-color: transparent !important; color: #f3f5f6 !important; border-radius: 6px !important; }
+        .pf-c-button.pf-m-primary:hover, .pf-c-button.pf-m-primary:focus { background-color: #14181a !important; color: #ffffff !important; }
+        .pf-c-form-control, input { background-color: #000 !important; color: #f3f5f6 !important; border-radius: 6px !important; }
+        *, *::before, *::after { font-family: var(--lab-font) !important; }
+        .pf-c-title, h1, .pf-c-login__main-header h1 { font-weight: 750 !important; font-stretch: 118% !important; letter-spacing: -0.03em !important; }
+        ak-brand-links, .pf-c-login__footer ul { display: none !important; }
+  - model: authentik_flows.flow
+    identifiers:
+      slug: default-authentication-flow
+    attrs:
+      title: Sign in to rlarngus.club
