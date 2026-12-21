@@ -9,5 +9,12 @@ configMapGenerator:
   - name: authentik-blueprints
     files:
       - blueprints/lab-sso.yaml
+      - blueprints/lab-brand.yaml
+    options:
+      disableNameSuffixHash: true
+  - name: authentik-branding
+    files:
+      - branding/logo.svg
+      - branding/background.svg
     options:
       disableNameSuffixHash: true

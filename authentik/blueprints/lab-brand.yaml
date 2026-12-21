@@ -1,0 +1,48 @@
+version: 1
+metadata:
+  name: lab-brand
+entries:
+  - model: authentik_brands.brand
+    identifiers:
+      domain: authentik-default
+    attrs:
+      branding_title: rlarngus.club
+      branding_logo: /static/dist/assets/lab/logo.svg
+      branding_favicon: https://www.rlarngus.club/main.png
+      branding_default_flow_background: /static/dist/assets/lab/background.svg
+      attributes:
+        settings:
+          theme:
+            base: dark
+      branding_custom_css: |
+        @import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap");
+        :root:root, html[data-theme]:root, :host {
+          --lab-font: Archivo, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+          --ak-global--background-image: none;
+          --ak-global--font-family--sans-serif: var(--lab-font);
+          --ak-global--font-family--display: var(--lab-font);
+          --ak-font-family-sans-serif: var(--lab-font);
+          --ak-font-family-heading: var(--lab-font);
+          --pf-global--FontFamily--sans-serif: var(--lab-font);
+          --pf-global--FontFamily--heading--sans-serif: var(--lab-font);
+          --pf-global--FontFamily--redhatfont--sans-serif: var(--lab-font);
+          --pf-global--FontFamily--redhatfont--heading--sans-serif: var(--lab-font);
+          --ak-global--color--surface: #000;
+          --ak-global--color--surface--raised: #000;
+          --ak-global--color--surface--above: #0b0d0e;
+          --ak-global--color--surface--muted: #000;
+          --ak-global--color--surface--input-fill: #000;
+          --ak-global--color--ink: #f3f5f6;
+          --ak-global--color--ink--muted: #959da4;
+          --ak-global--color--ink--subtle: #959da4;
+          --ak-global--color--ink--placeholder: #565e64;
+          --ak-global--color--border: #454d52;
+          --ak-global--color--border--subtle: #1f2326;
+          --ak-global--color--border--edge: #454d52;
+          --ak-global--color--primary: #f3f5f6;
+          --ak-global--color--primary--active: #ffffff;
+          --ak-global--color--link: #f3f5f6;
+          --ak-global--color--link--hover: #ffffff;
+          --ak-global--color--active: #f3f5f6;
+        }
+        html, body { background: #000 !important; }
