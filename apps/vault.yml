@@ -1,0 +1,55 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: vault
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-20"
+spec:
+  project: default
+  sources:
+    - repoURL: https://helm.releases.hashicorp.com
+      chart: vault
+      targetRevision: 0.35.0
+      helm:
+        releaseName: vault
+        valuesObject:
+          injector:
+            enabled: false
+          ui:
+            enabled: true
+          server:
+            standalone:
+              enabled: true
+              config: |
+                ui = true
+                listener "tcp" {
+                  tls_disable     = 1
+                  address         = "[::]:8200"
+                  cluster_address = "[::]:8201"
+                }
+                storage "raft" {
+                  path = "/vault/data"
+                }
+            readinessProbe:
+              path: "/v1/sys/health?standbyok=true&sealedcode=204&uninitcode=204"
+            dataStorage:
+              enabled: true
+              size: 5Gi
+              storageClass: local-path
+            resources:
+              requests: { cpu: 50m, memory: 256Mi }
+              limits: { memory: 512Mi }
+    - repoURL: https://github.com/kgh852/lab.git
+      targetRevision: HEAD
+      path: vault
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: vault
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

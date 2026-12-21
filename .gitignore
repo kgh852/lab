@@ -1,0 +1,7 @@
+*.kubeconfig
+kubeconfig*
+vault-init*.json
+*.key
+*.pem
+.env
+.env.*
