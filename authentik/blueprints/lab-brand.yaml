@@ -122,7 +122,8 @@ entries:
           font-weight: 600;
         }
         .pf-c-button.pf-m-primary:hover, .pf-c-button.pf-m-primary:focus { background-color: #ffffff !important; }
-        :is(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #959da4; outline-offset: 3px; }
+        :is(a, button, [tabindex]):focus-visible { outline: 2px solid #959da4; outline-offset: 3px; }
+        .pf-c-form-control:focus, .pf-c-form-control:focus-visible, input:focus, input:focus-visible { outline: none !important; box-shadow: 0 0 0 3px #ffffff0f !important; }
         :host(ak-stage-identification) .pf-c-form { gap: 1.25rem; }
         :host(ak-stage-identification) .pf-c-form__label { padding-bottom: .5rem; }
         :host(ak-flow-executor) [part="footer"], ak-brand-links { display: none !important; }
