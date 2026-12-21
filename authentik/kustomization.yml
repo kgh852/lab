@@ -10,6 +10,7 @@ configMapGenerator:
     files:
       - blueprints/lab-sso.yaml
       - blueprints/lab-brand.yaml
+      - blueprints/lab-passkey.yaml
     options:
       disableNameSuffixHash: true
   - name: authentik-branding

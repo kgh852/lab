@@ -1,0 +1,40 @@
+version: 1
+metadata:
+  name: lab-passkey
+entries:
+  - model: authentik_stages_authenticator_webauthn.authenticatorwebauthnstage
+    identifiers:
+      name: default-authenticator-webauthn-setup
+    attrs:
+      resident_key_requirement: required
+      user_verification: required
+  - model: authentik_stages_authenticator_validate.authenticatorvalidatestage
+    id: passkey-validate
+    identifiers:
+      name: lab-passkey-validate
+    attrs:
+      device_classes:
+        - webauthn
+      not_configured_action: deny
+      webauthn_user_verification: required
+  - model: authentik_flows.flow
+    id: passkey-flow
+    identifiers:
+      slug: lab-passkey-login
+    attrs:
+      name: lab-passkey-login
+      title: Sign in to rlarngus.club
+      designation: authentication
+      authentication: none
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf passkey-flow
+      stage: !KeyOf passkey-validate
+    attrs:
+      order: 10
+  - model: authentik_flows.flowstagebinding
+    identifiers:
+      target: !KeyOf passkey-flow
+      stage: !Find [authentik_stages_user_login.userloginstage, [name, default-authentication-login]]
+    attrs:
+      order: 20
