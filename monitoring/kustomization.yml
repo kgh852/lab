@@ -5,3 +5,11 @@ resources:
   - ./vault-auth.yml
   - ./grafana-admin.yml
   - ./httproute.yml
+configMapGenerator:
+  - name: dashboard-lab1-monitoring
+    files:
+      - dashboards/lab1-monitoring.json
+    options:
+      disableNameSuffixHash: true
+      labels:
+        grafana_dashboard: "1"
