@@ -7,7 +7,7 @@ entries:
       domain: authentik-default
     attrs:
       branding_title: rlarngus.club
-      branding_logo: /static/dist/assets/lab/logo.svg
+      branding_logo: /static/dist/assets/lab/identity.svg
       branding_favicon: https://www.rlarngus.club/main.png
       branding_default_flow_background: /static/dist/assets/lab/background.svg
       attributes:
