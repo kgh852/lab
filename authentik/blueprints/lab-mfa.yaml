@@ -1,0 +1,27 @@
+version: 1
+metadata:
+  name: lab-mfa
+entries:
+  - model: authentik_flows.flow
+    state: absent
+    identifiers:
+      slug: lab-passkey-login
+  - model: authentik_stages_authenticator_validate.authenticatorvalidatestage
+    state: absent
+    identifiers:
+      name: lab-passkey-validate
+  - model: authentik_stages_authenticator_webauthn.authenticatorwebauthnstage
+    identifiers:
+      name: default-authenticator-webauthn-setup
+    attrs:
+      resident_key_requirement: preferred
+      user_verification: preferred
+  - model: authentik_stages_authenticator_validate.authenticatorvalidatestage
+    identifiers:
+      name: default-authentication-mfa-validation
+    attrs:
+      device_classes:
+        - totp
+      not_configured_action: configure
+      configuration_stages:
+        - !Find [authentik_stages_authenticator_totp.authenticatortotpstage, [name, default-authenticator-totp-setup]]
