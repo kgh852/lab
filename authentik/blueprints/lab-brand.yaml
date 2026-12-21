@@ -81,6 +81,7 @@ entries:
         *, *::before, *::after { font-family: var(--lab-font) !important; }
         .pf-c-title, h1, .pf-c-login__main-header h1 { font-weight: 750 !important; font-stretch: 118% !important; letter-spacing: -0.03em !important; }
         ak-brand-links, .pf-c-login__footer ul { display: none !important; }
+        ak-locale-select, .ak-c-locale-select, [part~="locale-select"] { display: none !important; }
   - model: authentik_flows.flow
     identifiers:
       slug: default-authentication-flow
