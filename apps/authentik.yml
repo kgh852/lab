@@ -15,6 +15,8 @@ spec:
           authentik:
             error_reporting:
               enabled: false
+            web:
+              base_url: https://auth.rlarngus.club
             postgresql:
               host: postgres-rw.database.svc
               name: authentik
