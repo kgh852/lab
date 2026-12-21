@@ -5,3 +5,9 @@ resources:
   - ./vault-auth.yml
   - ./secret.yml
   - ./httproute.yml
+configMapGenerator:
+  - name: authentik-blueprints
+    files:
+      - blueprints/lab-sso.yaml
+    options:
+      disableNameSuffixHash: true

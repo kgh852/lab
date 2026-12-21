@@ -7,6 +7,12 @@ configs:
   cm:
     exec.enabled: false
     users.anonymous.enabled: "true"
+    oidc.config: |
+      name: Authentik
+      issuer: https://auth.rlarngus.club/application/o/argocd/
+      clientID: argocd
+      clientSecret: $argocd-oidc:client-secret
+      requestedScopes: ["openid", "profile", "email"]
     timeout.reconciliation: 180s
     resource.customizations.health.argoproj.io_Application: |
       hs = {}
@@ -26,6 +32,7 @@ configs:
     policy.csv: |
       p, role:anonymous, applications, get, */*, allow
       p, role:anonymous, projects, get, *, allow
+      g, lab-admins, role:admin
 
 dex:
   enabled: false

@@ -1,0 +1,16 @@
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultStaticSecret
+metadata:
+  name: grafana-oidc
+spec:
+  vaultAuthRef: vault-auth
+  mount: secret
+  type: kv-v2
+  path: sso/grafana
+  refreshAfter: 1h
+  destination:
+    name: grafana-oidc
+    create: true
+  rolloutRestartTargets:
+    - kind: Deployment
+      name: monitoring-grafana

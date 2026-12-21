@@ -4,6 +4,7 @@ namespace: monitoring
 resources:
   - ./vault-auth.yml
   - ./grafana-admin.yml
+  - ./grafana-oidc.yml
   - ./httproute.yml
 configMapGenerator:
   - name: dashboard-lab1-monitoring
