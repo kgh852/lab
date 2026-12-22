@@ -5,6 +5,8 @@ resources:
   - ./vault-auth.yml
   - ./grafana-admin.yml
   - ./grafana-oidc.yml
+  - ./alertmanager-discord.yml
+  - ./alerts.yml
   - ./httproute.yml
 configMapGenerator:
   - name: dashboard-lab1-monitoring
