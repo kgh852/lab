@@ -26,6 +26,11 @@ spec:
               - secretRef:
                   name: authentik-env
             env:
+              - name: DISCORD_WEBHOOK_URL
+                valueFrom:
+                  secretKeyRef:
+                    name: authentik-discord
+                    key: webhook-url
               - name: AUTHENTIK_POSTGRESQL__PASSWORD
                 valueFrom:
                   secretKeyRef:

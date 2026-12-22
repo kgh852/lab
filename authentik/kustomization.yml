@@ -11,6 +11,7 @@ configMapGenerator:
       - blueprints/lab-sso.yaml
       - blueprints/lab-brand.yaml
       - blueprints/lab-mfa.yaml
+      - blueprints/lab-notify.yaml
     options:
       disableNameSuffixHash: true
   - name: authentik-branding

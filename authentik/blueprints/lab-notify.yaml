@@ -1,0 +1,54 @@
+version: 1
+metadata:
+  name: lab-notify
+entries:
+  - model: authentik_events.notificationtransport
+    id: discord
+    identifiers:
+      name: discord
+    attrs:
+      mode: webhook_slack
+      webhook_url: !Format ["%s/slack", !Env DISCORD_WEBHOOK_URL]
+      send_once: true
+  - model: authentik_policies_event_matcher.eventmatcherpolicy
+    id: match-login
+    identifiers:
+      name: lab-match-login
+    attrs:
+      action: login
+  - model: authentik_policies_event_matcher.eventmatcherpolicy
+    id: match-login-failed
+    identifiers:
+      name: lab-match-login-failed
+    attrs:
+      action: login_failed
+  - model: authentik_events.notificationrule
+    id: notify-login
+    identifiers:
+      name: lab-notify-login
+    attrs:
+      severity: notice
+      destination_group: !Find [authentik_core.group, [name, lab-admins]]
+      transports:
+        - !KeyOf discord
+  - model: authentik_events.notificationrule
+    id: notify-login-failed
+    identifiers:
+      name: lab-notify-login-failed
+    attrs:
+      severity: warning
+      destination_group: !Find [authentik_core.group, [name, lab-admins]]
+      transports:
+        - !KeyOf discord
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf notify-login
+      policy: !KeyOf match-login
+    attrs:
+      order: 0
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf notify-login-failed
+      policy: !KeyOf match-login-failed
+    attrs:
+      order: 0
