@@ -46,3 +46,63 @@ controller:
 repoServer:
   resources:
     requests: { cpu: 50m, memory: 128Mi }
+
+notifications:
+  argocdUrl: https://argo.rlarngus.club
+  secret:
+    create: false
+  notifiers:
+    service.webhook.discord: |
+      url: $discord-webhook-url
+      headers:
+        - name: Content-Type
+          value: application/json
+  subscriptions:
+    - recipients:
+        - discord
+      triggers:
+        - on-sync-running
+        - on-sync-succeeded
+        - on-sync-failed
+        - on-health-degraded
+  triggers:
+    trigger.on-sync-running: |
+      - when: app.status.operationState != nil and app.status.operationState.phase in ['Running']
+        oncePer: app.status.operationState.startedAt
+        send: [app-sync-running]
+    trigger.on-sync-succeeded: |
+      - when: app.status.operationState != nil and app.status.operationState.phase in ['Succeeded']
+        oncePer: app.status.operationState.startedAt
+        send: [app-sync-succeeded]
+    trigger.on-sync-failed: |
+      - when: app.status.operationState != nil and app.status.operationState.phase in ['Error', 'Failed']
+        oncePer: app.status.operationState.startedAt
+        send: [app-sync-failed]
+    trigger.on-health-degraded: |
+      - when: app.status.health.status == 'Degraded'
+        send: [app-health-degraded]
+  templates:
+    template.app-sync-running: |
+      webhook:
+        discord:
+          method: POST
+          body: |
+            {"username":"Argo CD","embeds":[{"title":"Sync Running · {{.app.metadata.name}}","url":"{{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}","color":3447003,"fields":[{"name":"Phase","value":"{{.app.status.operationState.phase}}","inline":true},{"name":"Namespace","value":"{{.app.spec.destination.namespace}}","inline":true}],"timestamp":"{{.app.status.operationState.startedAt}}"}]}
+    template.app-sync-succeeded: |
+      webhook:
+        discord:
+          method: POST
+          body: |
+            {"username":"Argo CD","embeds":[{"title":"Sync Succeeded · {{.app.metadata.name}}","url":"{{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}","color":3066993,"fields":[{"name":"Phase","value":"{{.app.status.operationState.phase}}","inline":true},{"name":"Namespace","value":"{{.app.spec.destination.namespace}}","inline":true},{"name":"Revision","value":"{{ trunc 7 .app.status.operationState.syncResult.revision }}","inline":true}],"timestamp":"{{.app.status.operationState.finishedAt}}"}]}
+    template.app-sync-failed: |
+      webhook:
+        discord:
+          method: POST
+          body: |
+            {"username":"Argo CD","embeds":[{"title":"Sync Failed · {{.app.metadata.name}}","url":"{{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}","color":15158332,"fields":[{"name":"Phase","value":"{{.app.status.operationState.phase}}","inline":true},{"name":"Namespace","value":"{{.app.spec.destination.namespace}}","inline":true},{"name":"Message","value":{{ toJson (trunc 1000 .app.status.operationState.message) }}}],"timestamp":"{{.app.status.operationState.finishedAt}}"}]}
+    template.app-health-degraded: |
+      webhook:
+        discord:
+          method: POST
+          body: |
+            {"username":"Argo CD","embeds":[{"title":"Health Degraded · {{.app.metadata.name}}","url":"{{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}","color":15105570,"fields":[{"name":"Health","value":"{{.app.status.health.status}}","inline":true},{"name":"Namespace","value":"{{.app.spec.destination.namespace}}","inline":true}]}]}

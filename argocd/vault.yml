@@ -26,3 +26,23 @@ spec:
     create: true
     labels:
       app.kubernetes.io/part-of: argocd
+---
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultStaticSecret
+metadata:
+  name: argocd-notifications-secret
+spec:
+  vaultAuthRef: vault-auth
+  mount: secret
+  type: kv-v2
+  path: argocd/notifications
+  refreshAfter: 1h
+  destination:
+    name: argocd-notifications-secret
+    create: true
+    overwrite: true
+    labels:
+      app.kubernetes.io/part-of: argocd
+  rolloutRestartTargets:
+    - kind: Deployment
+      name: argocd-notifications-controller
