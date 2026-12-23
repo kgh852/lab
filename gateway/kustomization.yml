@@ -5,3 +5,4 @@ resources:
   - ./certificate.yml
   - ./gateway.yml
   - ./redirect.yml
+  - ./podmonitor.yml

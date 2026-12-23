@@ -1,0 +1,24 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: main-istio
+spec:
+  selector:
+    matchLabels:
+      gateway.networking.k8s.io/gateway-name: main
+  podMetricsEndpoints:
+    - port: http-envoy-prom
+      path: /stats/prometheus
+      interval: 30s
+      metricRelabelings:
+        - sourceLabels: [__name__]
+          regex: istio_(requests_total|request_duration_milliseconds_bucket|request_duration_milliseconds_sum|request_duration_milliseconds_count)
+          action: keep
+        - action: labelkeep
+          regex: __name__|instance|job|namespace|pod|le|response_code|response_flags|destination_service_name|destination_service_namespace|reporter
+        - targetLabel: tier
+          replacement: app
+        - sourceLabels: [destination_service_namespace]
+          regex: argocd|authentik|monitoring|vault|gateway|unknown
+          targetLabel: tier
+          replacement: addon
