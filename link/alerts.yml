@@ -9,7 +9,7 @@ spec:
     - name: link
       rules:
         - alert: LinkHighErrorRatio
-          expr: sum(rate(link_http_requests_total{code=~"5.."}[5m])) / sum(rate(link_http_requests_total[5m])) > 0.01
+          expr: sum(rate(link_http_requests_total{code=~"5..", route!~"/healthz|/readyz"}[5m])) / sum(rate(link_http_requests_total{route!~"/healthz|/readyz"}[5m])) > 0.01
           for: 5m
           labels:
             severity: warning
