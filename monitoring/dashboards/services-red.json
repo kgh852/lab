@@ -1,7 +1,7 @@
 {
   "uid": "services-red",
   "title": "Services (RED)",
-  "description": "Rate, errors and duration for application namespaces (app-*), separate from platform add-ons.",
+  "description": "Rate, errors and duration for application services (ServiceMonitor label tier=app), separate from platform add-ons.",
   "tags": [
     "red",
     "apps"
@@ -25,10 +25,10 @@
           "uid": "prometheus"
         },
         "query": {
-          "query": "label_values(up{namespace=~\"app-.+\"}, namespace)",
+          "query": "label_values(up{tier=\"app\"}, namespace)",
           "refId": "namespace"
         },
-        "definition": "label_values(up{namespace=~\"app-.+\"}, namespace)",
+        "definition": "label_values(up{tier=\"app\"}, namespace)",
         "refresh": 2,
         "includeAll": true,
         "multi": false,
@@ -48,10 +48,10 @@
           "uid": "prometheus"
         },
         "query": {
-          "query": "label_values(up{namespace=~\"$namespace\"}, job)",
+          "query": "label_values(up{tier=\"app\", namespace=~\"$namespace\"}, job)",
           "refId": "service"
         },
-        "definition": "label_values(up{namespace=~\"$namespace\"}, job)",
+        "definition": "label_values(up{tier=\"app\", namespace=~\"$namespace\"}, job)",
         "refresh": 2,
         "includeAll": true,
         "multi": false,
@@ -123,7 +123,7 @@
       },
       "targets": [
         {
-          "expr": "sum(rate({__name__=~\".+_http_requests_total\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m]))",
+          "expr": "sum(rate({__name__=~\".+_http_requests_total\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m]))",
           "refId": "A",
           "instant": false
         }
@@ -183,7 +183,7 @@
       },
       "targets": [
         {
-          "expr": "sum(rate({__name__=~\".+_http_requests_total\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\", code=~\"5..\"}[5m])) / clamp_min(sum(rate({__name__=~\".+_http_requests_total\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])), 1e-9)",
+          "expr": "sum(rate({__name__=~\".+_http_requests_total\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\", code=~\"5..\"}[5m])) / clamp_min(sum(rate({__name__=~\".+_http_requests_total\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])), 1e-9)",
           "refId": "A",
           "instant": false
         }
@@ -243,7 +243,7 @@
       },
       "targets": [
         {
-          "expr": "histogram_quantile(0.95, sum by (le) (rate({__name__=~\".+_http_request_duration_seconds_bucket\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])))",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate({__name__=~\".+_http_request_duration_seconds_bucket\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])))",
           "refId": "A",
           "instant": false
         }
@@ -426,7 +426,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (route) (rate({__name__=~\".+_http_requests_total\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m]))",
+          "expr": "sum by (route) (rate({__name__=~\".+_http_requests_total\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m]))",
           "legendFormat": "{{route}}",
           "refId": "A"
         }
@@ -481,7 +481,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (code) (rate({__name__=~\".+_http_requests_total\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m]))",
+          "expr": "sum by (code) (rate({__name__=~\".+_http_requests_total\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m]))",
           "legendFormat": "{{code}}",
           "refId": "A"
         }
@@ -549,7 +549,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (route) (rate({__name__=~\".+_http_requests_total\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\", code=~\"5..\"}[5m])) / clamp_min(sum by (route) (rate({__name__=~\".+_http_requests_total\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])), 1e-9)",
+          "expr": "sum by (route) (rate({__name__=~\".+_http_requests_total\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\", code=~\"5..\"}[5m])) / clamp_min(sum by (route) (rate({__name__=~\".+_http_requests_total\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])), 1e-9)",
           "legendFormat": "{{route}}",
           "refId": "A"
         }
@@ -604,7 +604,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (route) (rate({__name__=~\".+_http_requests_total\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\", code=~\"4..\"}[5m]))",
+          "expr": "sum by (route) (rate({__name__=~\".+_http_requests_total\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\", code=~\"4..\"}[5m]))",
           "legendFormat": "{{route}}",
           "refId": "A"
         }
@@ -659,7 +659,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (dependency) (rate({__name__=~\".+_dependency_errors_total\", namespace=~\"$namespace\", job=~\"$service\"}[5m]))",
+          "expr": "sum by (dependency) (rate({__name__=~\".+_dependency_errors_total\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\"}[5m]))",
           "legendFormat": "{{dependency}}",
           "refId": "A"
         }
@@ -727,17 +727,17 @@
       },
       "targets": [
         {
-          "expr": "histogram_quantile(0.50, sum by (le) (rate({__name__=~\".+_http_request_duration_seconds_bucket\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])))",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate({__name__=~\".+_http_request_duration_seconds_bucket\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])))",
           "legendFormat": "p50",
           "refId": "A"
         },
         {
-          "expr": "histogram_quantile(0.95, sum by (le) (rate({__name__=~\".+_http_request_duration_seconds_bucket\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])))",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate({__name__=~\".+_http_request_duration_seconds_bucket\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])))",
           "legendFormat": "p95",
           "refId": "B"
         },
         {
-          "expr": "histogram_quantile(0.99, sum by (le) (rate({__name__=~\".+_http_request_duration_seconds_bucket\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])))",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate({__name__=~\".+_http_request_duration_seconds_bucket\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])))",
           "legendFormat": "p99",
           "refId": "C"
         }
@@ -792,7 +792,7 @@
       },
       "targets": [
         {
-          "expr": "histogram_quantile(0.95, sum by (le, route) (rate({__name__=~\".+_http_request_duration_seconds_bucket\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])))",
+          "expr": "histogram_quantile(0.95, sum by (le, route) (rate({__name__=~\".+_http_request_duration_seconds_bucket\", tier=\"app\", namespace=~\"$namespace\", job=~\"$service\", route!~\"/healthz|/readyz\"}[5m])))",
           "legendFormat": "{{route}}",
           "refId": "A"
         }
@@ -1048,7 +1048,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (kind) (rate(link_redirects_total{namespace=~\"$namespace\", job=~\"$service\"}[5m]))",
+          "expr": "sum by (kind) (rate(link_redirects_total{tier=\"app\", namespace=~\"$namespace\", job=~\"$service\"}[5m]))",
           "legendFormat": "{{kind}}",
           "refId": "A"
         }
@@ -1103,7 +1103,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (type) (rate(link_downloads_total{namespace=~\"$namespace\", job=~\"$service\"}[5m]))",
+          "expr": "sum by (type) (rate(link_downloads_total{tier=\"app\", namespace=~\"$namespace\", job=~\"$service\"}[5m]))",
           "legendFormat": "{{type}}",
           "refId": "A"
         }
@@ -1158,7 +1158,7 @@
       },
       "targets": [
         {
-          "expr": "sum(rate(link_upload_bytes_total{namespace=~\"$namespace\", job=~\"$service\"}[5m]))",
+          "expr": "sum(rate(link_upload_bytes_total{tier=\"app\", namespace=~\"$namespace\", job=~\"$service\"}[5m]))",
           "legendFormat": "upload",
           "refId": "A"
         }
@@ -1213,7 +1213,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (scope) (rate(link_rate_limited_total{namespace=~\"$namespace\", job=~\"$service\"}[5m]))",
+          "expr": "sum by (scope) (rate(link_rate_limited_total{tier=\"app\", namespace=~\"$namespace\", job=~\"$service\"}[5m]))",
           "legendFormat": "{{scope}}",
           "refId": "A"
         }

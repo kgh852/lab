@@ -17,13 +17,13 @@ spec:
             summary: link 5xx ratio above 1%
             description: "{{ $value | humanizePercentage }} of link requests return 5xx."
         - alert: LinkTargetDown
-          expr: up{namespace="app-link", job="link"} == 0 or absent(up{namespace="app-link", job="link"})
+          expr: up{namespace="link", job="link"} == 0 or absent(up{namespace="link", job="link"})
           for: 2m
           labels:
             severity: critical
           annotations:
             summary: link metrics target is down
-            description: Prometheus cannot scrape link in app-link.
+            description: Prometheus cannot scrape link in the link namespace.
         - alert: LinkDependencyFailing
           expr: sum by (dependency) (rate(link_dependency_errors_total[5m])) > 0
           for: 5m

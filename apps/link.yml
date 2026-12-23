@@ -11,7 +11,7 @@ spec:
     path: link
   destination:
     server: https://kubernetes.default.svc
-    namespace: app-link
+    namespace: link
   syncPolicy:
     automated:
       prune: true
