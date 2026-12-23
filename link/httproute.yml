@@ -10,6 +10,22 @@ spec:
   hostnames:
     - go.rlarngus.club
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /healthz
+        - path:
+            type: Exact
+            value: /readyz
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /-/not-found
+      backendRefs:
+        - name: link
+          port: 8080
     - backendRefs:
         - name: link
           port: 8080
