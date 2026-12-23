@@ -46,6 +46,11 @@ spec:
                   secretKeyRef:
                     name: authentik-sso-grafana
                     key: client-secret
+              - name: LINK_CLIENT_SECRET
+                valueFrom:
+                  secretKeyRef:
+                    name: authentik-sso-link
+                    key: client-secret
           blueprints:
             configMaps:
               - authentik-blueprints

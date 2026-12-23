@@ -1,0 +1,28 @@
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultStaticSecret
+metadata:
+  name: link-db
+spec:
+  vaultAuthRef: vault-auth
+  mount: secret
+  type: kv-v2
+  path: database/link
+  refreshAfter: 1h
+  destination:
+    name: link-db
+    type: kubernetes.io/basic-auth
+    create: true
+    labels:
+      cnpg.io/reload: "true"
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: link
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  name: link
+  owner: link
+  cluster:
+    name: postgres

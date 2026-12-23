@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: link
+  labels:
+    app.kubernetes.io/name: link
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: link
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: link
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 35
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: link
+          image: ghcr.io/kgh852/link
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: metrics
+              containerPort: 9090
+          envFrom:
+            - secretRef:
+                name: link-app
+            - secretRef:
+                name: link-db
+            - secretRef:
+                name: link-redis
+            - secretRef:
+                name: link-sso
+          env:
+            - name: LINK_BASE_URL
+              value: https://go.rlarngus.club
+            - name: LINK_HOME_URL
+              value: https://www.rlarngus.club
+            - name: LINK_S3_ENDPOINT
+              value: https://nrlc9ibebsvb.compat.objectstorage.ap-tokyo-1.oraclecloud.com
+            - name: LINK_S3_REGION
+              value: ap-tokyo-1
+            - name: LINK_S3_BUCKET
+              value: link
+            - name: LINK_OIDC_ISSUER
+              value: https://auth.rlarngus.club/application/o/link/
+            - name: LINK_OIDC_CLIENT_ID
+              value: link
+            - name: LINK_MAX_FILE_SIZE
+              value: 90MiB
+            - name: LINK_COUNTRY_HEADER
+              value: CF-IPCountry
+            - name: LINK_TRUSTED_PROXIES
+              value: 10.42.0.0/16,173.245.48.0/20,103.21.244.0/22,103.22.200.0/22,103.31.4.0/22,141.101.64.0/18,108.162.192.0/18,190.93.240.0/20,188.114.96.0/20,197.234.240.0/22,198.41.128.0/17,162.158.0.0/15,104.16.0.0/13,104.24.0.0/14,172.64.0.0/13,131.0.72.0/22
+            - name: GOMEMLIMIT
+              value: 300MiB
+          resources:
+            requests: { cpu: 20m, memory: 128Mi }
+            limits: { memory: 384Mi }
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]

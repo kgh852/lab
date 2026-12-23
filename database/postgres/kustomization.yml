@@ -6,3 +6,4 @@ resources:
   - ./podmonitor.yml
   - ./networkpolicy.yml
   - ./authentik.yml
+  - ./link.yml

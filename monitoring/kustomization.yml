@@ -16,3 +16,10 @@ configMapGenerator:
       disableNameSuffixHash: true
       labels:
         grafana_dashboard: "1"
+  - name: dashboard-services-red
+    files:
+      - dashboards/services-red.json
+    options:
+      disableNameSuffixHash: true
+      labels:
+        grafana_dashboard: "1"
