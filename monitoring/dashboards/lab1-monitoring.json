@@ -1697,7 +1697,7 @@
     },
     {
       "type": "row",
-      "title": "RED · Addons (gateway)",
+      "title": "Kubernetes Addons",
       "id": 30,
       "collapsed": false,
       "gridPos": {
@@ -2014,7 +2014,7 @@
     },
     {
       "type": "row",
-      "title": "RED · Services",
+      "title": "Services",
       "id": 36,
       "collapsed": false,
       "gridPos": {
