@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: chat
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: chat
+  endpoints:
+    - port: metrics
+      interval: 30s
+      relabelings:
+        - targetLabel: tier
+          replacement: app
