@@ -44,7 +44,7 @@ spec:
                 name: chat-db
           env:
             - name: CHAT_ADMIN_FINGERPRINTS
-              value: SHA256:Kzb159MmmVLxq6X9xH+4FguCf1e/SsfU1NT4PSqxNe0
+              value: SHA256:Kzb159MmmVLxq6X9xH+4FguCf1e/SsfU1NT4PSqxNe0,SHA256:kGF73O6Wsr8rlFbLSP1X+p+APo1uX4puTNkYiagn+vE
             - name: GOMEMLIMIT
               value: 410MiB
           resources:
