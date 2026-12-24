@@ -11,4 +11,4 @@ resources:
   - ./alerts.yml
 images:
   - name: ghcr.io/kgh852/chat
-    newTag: 0.1.0
+    newTag: 0.1.1
