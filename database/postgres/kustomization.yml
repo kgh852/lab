@@ -7,4 +7,3 @@ resources:
   - ./networkpolicy.yml
   - ./authentik.yml
   - ./link.yml
-  - ./chat.yml
