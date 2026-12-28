@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/kgh852/lab.git
     targetRevision: HEAD
-    path: link
+    path: services/link
   destination:
     server: https://kubernetes.default.svc
     namespace: link
