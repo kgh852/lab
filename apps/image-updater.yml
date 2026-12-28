@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: https://github.com/kgh852/lab.git
     targetRevision: HEAD
-    path: image-updater
+    path: addons/image-updater
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd

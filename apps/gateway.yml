@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: https://github.com/kgh852/lab.git
     targetRevision: HEAD
-    path: gateway
+    path: addons/gateway
   destination:
     server: https://kubernetes.default.svc
     namespace: gateway

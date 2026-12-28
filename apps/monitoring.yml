@@ -113,7 +113,7 @@ spec:
               size: 2Gi
     - repoURL: https://github.com/kgh852/lab.git
       targetRevision: HEAD
-      path: monitoring
+      path: addons/monitoring
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring

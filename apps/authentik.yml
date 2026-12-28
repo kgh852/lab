@@ -76,7 +76,7 @@ spec:
               limits: { memory: 1Gi }
     - repoURL: https://github.com/kgh852/lab.git
       targetRevision: HEAD
-      path: authentik
+      path: addons/authentik
   destination:
     server: https://kubernetes.default.svc
     namespace: authentik

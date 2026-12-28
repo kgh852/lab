@@ -42,7 +42,7 @@ spec:
               limits: { memory: 512Mi }
     - repoURL: https://github.com/kgh852/lab.git
       targetRevision: HEAD
-      path: vault
+      path: addons/vault
   destination:
     server: https://kubernetes.default.svc
     namespace: vault

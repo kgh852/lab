@@ -14,10 +14,10 @@ spec:
       helm:
         releaseName: argocd
         valueFiles:
-          - $values/argocd/values.yaml
+          - $values/addons/argocd/values.yaml
     - repoURL: https://github.com/kgh852/lab.git
       targetRevision: HEAD
-      path: argocd
+      path: addons/argocd
       ref: values
   destination:
     server: https://kubernetes.default.svc
