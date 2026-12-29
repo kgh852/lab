@@ -1,0 +1,49 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: bus
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: bus
+      rules:
+        - alert: BusTargetDown
+          expr: up{namespace="bus", job="bus"} == 0 or absent(up{namespace="bus", job="bus"})
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: bus metrics target is down
+            description: Prometheus cannot scrape bus in the bus namespace.
+        - alert: BusHighErrorRatio
+          expr: sum(rate(bus_http_requests_total{code=~"5.."}[5m])) / sum(rate(bus_http_requests_total[5m])) > 0.01
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: bus 5xx ratio above 1%
+            description: "{{ $value | humanizePercentage }} of bus requests return 5xx."
+        - alert: BusTagoKeyRejected
+          expr: sum(increase(bus_tago_requests_total{result="key"}[10m])) > 0
+          labels:
+            severity: critical
+          annotations:
+            summary: TAGO rejected the bus key
+            description: The key was rejected or an approval ended. Check data.go.kr.
+        - alert: BusTagoQuotaLow
+          expr: min(bus_tago_remaining{operation="positions"}) < 1000
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: bus is running out of TAGO position calls
+            description: "{{ $value }} position calls left today. Updates slow down and stop until midnight."
+        - alert: BusPositionsStale
+          expr: max(bus_position_age_seconds) > 1800
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: bus positions are not coming in
+            description: "The oldest position on the map is {{ $value | humanizeDuration }} old."

@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: bus
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/kgh852/lab.git
+    targetRevision: HEAD
+    path: services/bus
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: bus
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    managedNamespaceMetadata:
+      labels:
+        db-access: "true"
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

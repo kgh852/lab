@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: bus
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bus
+  endpoints:
+    - port: metrics
+      interval: 30s
+      relabelings:
+        - targetLabel: tier
+          replacement: app

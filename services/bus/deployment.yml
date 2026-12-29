@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bus
+  labels:
+    app.kubernetes.io/name: bus
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bus
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bus
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: bus
+          image: ghcr.io/kgh852/bus
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: metrics
+              containerPort: 9090
+          envFrom:
+            - secretRef:
+                name: bus-app
+            - secretRef:
+                name: bus-db
+          env:
+            - name: BUS_TRUSTED_PROXIES
+              value: "2"
+            - name: BUS_CITY_CODE
+              value: "38010"
+            - name: BUS_SWEEP_INTERVAL
+              value: 3m
+            - name: BUS_FOCUS_INTERVAL
+              value: 5s
+            - name: BUS_LOG_LEVEL
+              value: info
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 384Mi, ephemeral-storage: 64Mi }
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: metrics
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: metrics
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: metrics
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
